@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-size: 100%;
+    background: #F8F8FF;
+    padding: 20px;
+    transition: background 0.3s, color 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* Dark mode - fix typing area visibility */
+body.dark-mode .typing-area {
+    background: #1e2a3a;
+    border-top-color: #0f3460;
+}
+body.dark-mode .input-field {
+    background: #2c3e50;
+}
+body.dark-mode .input-field textarea {
+    color: #ffffff;
+    background: transparent;
+}
+body.dark-mode .input-field textarea::placeholder {
+    color: #aaaaaa;
+}
+body.dark-mode .chat-area {
+    background: #1a1a2e;
+}
+body.dark-mode .chat.incoming .details {
+    background: #0f3460;
+    color: #eee;
+}
+body.dark-mode .chat.outgoing .details {
+    background: #1c5a6a;
+}
+/* Header */
+.header {
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto 0 auto;
+     color: white;
+    background: #5F9EA0;
+    text-align: center;
+    border-radius: 10px 10px 0 0;
+    padding: 20px;
+    box-sizing: border-box;
+    
+}
+.header1 {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 10px auto;
+    background: #5F9EA0;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    position: relative;
+}
+.header1 h2 {
+    display: inline-block;
+}
+.dark-toggle, .dark-toggle-small {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.dark-toggle-small {
+    position: static;
+    margin-left: auto;
+    background: #fff;
+    color: #000;
+}
+/* Forms */
+/* Only modify these two */
+
+.auth-form {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 20px auto;
+    padding: 20px;
+    border: 1px solid #B0C4DE;
+    background: white;
+    border-radius: 0 0 10px 10px;
+    box-sizing: border-box;
+}
+/* Leave .content as is */
+.content {
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.input-group {
+    margin: 15px 0;
+}
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.btn {
+    background: #5F9EA0;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.error {
+    background: #f2dede;
+    color: #a94442;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+/* User section */
+.user {
+    max-width: 800px;
+    margin: 0 auto;
+    background: transparent;
+}
+.user header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #5F9EA0;
+    border-radius: 10px;
+    color: white;
+}
+.user header img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.user .details a {
+    color: white;
+    text-decoration: underline;
+}
+/* Search */
+.search {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+.search input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.search button {
+    padding: 10px 20px;
+    background: #5F9EA0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* User card */
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.user-card:hover {
+    transform: scale(1.01);
+    background: #f0f0f0;
+}
+.user-card img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.user-info {
+    flex: 1;
+}
+.user-info span {
+    font-weight: bold;
+    color: #333;
+    display: block;
+}
+.user-info p {
+    font-size: 12px;
+    color: #666;
+}
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.status-dot.online {
+    background: #00ff7f;
+    box-shadow: 0 0 5px #00ff7f;
+}
+.status-dot.offline {
+    background: #aaa;
+}
+.users-list {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+.no-results {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+/* Chat area */
+.chat-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.chat-area {
+    background: #efeae2;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    height: 85vh;
+    overflow: hidden;
+}
+.chat-area header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: #5F9EA0;
+    color: white;
+}
+.back-btn {
+    background: rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+}
+.chat-area header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+/* Chat container */
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+/* Each message row */
+.chat {
+    display: flex;
+    width: 100%;
+}
+
+/* Your messages (outgoing) → align right */
+.chat.outgoing {
+    justify-content: flex-end;
+}
+
+/* Other user's messages (incoming) → align left */
+.chat.incoming {
+    justify-content: flex-start;
+}
+
+/* Message bubble */
+.chat .details {
+    max-width: 70%;
+    padding: 8px 12px;
+    border-radius: 18px;
+    font-size: 14px;
+    word-wrap: break-word;
+    
+}
+
+/* Your bubble (right side) */
+.chat.outgoing .details {
+    background: #dcf8c5;   /* light green */
+    color: #000;
+    border-top-right-radius: 4px;
+}
+
+/* Other user's bubble (left side) */
+.chat.incoming .details {
+    background: #ffffff;
+    color: #000;
+    border-top-left-radius: 4px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+.time-tick, .time {
+    font-size: 10px;
+    color: #888;
+    display: block;
+    text-align: right;
+    margin-top: 4px;
+}
+body.dark-mode .time-tick,
+body.dark-mode .time {
+    color: #aaa;
+}
+.chat.outgoing .time-tick {
+    color: #34b7f1;  /* WhatsApp blue for double tick */
+}
+
+/* Dark mode adjustments */
+body.dark-mode .chat.outgoing .details {
+    background: #1c5a6a;
+    color: #fff;
+}
+body.dark-mode .chat.incoming .details {
+    background: #2c3e50;
+    color: #eee;
+}
+.typing-area {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #f0f0f0;
+    border-top: 1px solid #ddd;
+}
+.input-field {
+    flex: 1;
+    background: white;
+    border-radius: 25px;
+    padding: 8px 15px;
+}
+.input-field textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    font-size: 14px;
+}
+.typing-area button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #075e54;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    .user header img {
+        width: 50px;
+        height: 50px;
+    }
+    .chat-area {
+        height: 90vh;
+    }
+}

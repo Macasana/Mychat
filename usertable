@@ -1,0 +1,17 @@
+users(database table)
+username
+password
+email(unique)
+reset_token
+reset_token_expires
+user_id
+img
+role 
+
+messages(data table)
+user_id
+sender
+receiver
+message
+created_at
+is_read
